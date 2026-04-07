@@ -1,0 +1,71 @@
+# GD AI Bot Configuration
+
+# Screen Capture Settings
+capture:
+  fps_target: 60
+  frame_width: 800
+  frame_height: 600
+  obs_width: 84
+  obs_height: 84
+  frame_stack: 4
+  grayscale: true
+  crop_region:
+    x1: 200
+    y1: 150
+    x2: 600
+    y2: 450
+
+# Game Settings
+game:
+  window_title: "Geometry Dash"
+  player_color_rgb: [0, 255, 255]
+  death_color_rgb: [255, 0, 0]
+  modes:
+    - cube
+    - ship
+    - wave
+    - ball
+    - spider
+    - robot
+
+# Environment Settings
+env:
+  max_steps_per_episode: 10000
+  reward_alive: 0.1
+  reward_progress: 1.0
+  reward_checkpoint: 10.0
+  reward_completion: 100.0
+  penalty_death: -10.0
+  penalty_idle: -0.1
+  action_repeat: 4
+  idle_threshold: 200
+
+# Training Settings
+training:
+  algorithm: PPO
+  total_timesteps: 10000000
+  n_envs: 1
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  clip_range_vf: null
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  checkpoint_freq: 50000
+  eval_freq: 10000
+  n_eval_episodes: 5
+  device: auto
+
+# Logging Settings
+logging:
+  use_wandb: false
+  use_tensorboard: true
+  log_dir: logs/
+  checkpoint_dir: checkpoints/
+  log_interval: 10
+  verbose: 1
